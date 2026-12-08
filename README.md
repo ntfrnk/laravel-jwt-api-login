@@ -1,4 +1,4 @@
-# Laravel API Scaffold
+# Laravel JWT API Login
 
 Paquete Composer para instalar en Laravel 13 con PHP 8.3 o posterior de la rama 8.x la base de autenticación de Songbook. Incluye registro, inicio de sesión con JWT, verificación de correo, cambio y recuperación de contraseña, y consulta del usuario autenticado.
 
@@ -7,7 +7,7 @@ Paquete Composer para instalar en Laravel 13 con PHP 8.3 o posterior de la rama 
 Ejecutá estos comandos desde la raíz de una aplicación Laravel 13.
 
 ~~~powershell
-composer require netfrank/laravel-api-scaffold
+composer require ntfrnk/laravel-jwt-api-login
 php artisan vendor:publish --tag=api-scaffold
 ~~~
 
@@ -36,7 +36,7 @@ La migración usa la tabla `users` estándar y agrega las tablas de perfiles, se
 
 ## Publicación
 
-Validá los metadatos con `composer validate --strict` y subí el paquete a un repositorio Git público con `composer.json` en la raíz. Etiquetá la primera versión estable como `v0.1.0` y subí el tag. Registrá la URL HTTPS del repositorio en [Packagist](https://packagist.org/packages/submit). Para las versiones siguientes, subí un tag nuevo.
+Validá los metadatos con `composer validate --strict` y subí el paquete a un repositorio Git público con `composer.json` en la raíz. Creá un tag de Git con el número de versión y subilo al repositorio. Registrá la URL HTTPS del repositorio en [Packagist](https://packagist.org/packages/submit). Para las versiones siguientes, subí un tag nuevo.
 
 ## Licencia
 

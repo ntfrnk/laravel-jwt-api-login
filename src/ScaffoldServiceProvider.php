@@ -1,6 +1,6 @@
 <?php
 
-namespace Netfrank\LaravelApiScaffold;
+namespace Ntfrnk\LaravelJwtApiLogin;
 
 use FilesystemIterator;
 use Illuminate\Support\ServiceProvider;

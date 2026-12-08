@@ -1,6 +1,6 @@
 {
-    "name": "netfrank/laravel-api-scaffold",
-    "description": "Scaffolding reutilizable para APIs en Laravel.",
+    "name": "ntfrnk/laravel-jwt-api-login",
+    "description": "Scaffolding de autenticación JWT para APIs en Laravel.",
     "type": "library",
     "license": "MIT",
     "keywords": ["laravel", "api", "authentication", "scaffolding"],
@@ -11,13 +11,13 @@
     },
     "autoload": {
         "psr-4": {
-            "Netfrank\\LaravelApiScaffold\\": "src/"
+            "Ntfrnk\\LaravelJwtApiLogin\\": "src/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Netfrank\\LaravelApiScaffold\\ScaffoldServiceProvider"
+                "Ntfrnk\\LaravelJwtApiLogin\\ScaffoldServiceProvider"
             ]
         }
     }
