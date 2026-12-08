@@ -1,0 +1,43 @@
+# Laravel API Scaffold
+
+Paquete Composer para instalar en Laravel 13 con PHP 8.3 o posterior de la rama 8.x la base de autenticación de Songbook. Incluye registro, inicio de sesión con JWT, verificación de correo, cambio y recuperación de contraseña, y consulta del usuario autenticado.
+
+## Instalar en una aplicación nueva
+
+Ejecutá estos comandos desde la raíz de una aplicación Laravel 13.
+
+~~~powershell
+composer require netfrank/laravel-api-scaffold
+php artisan vendor:publish --tag=api-scaffold
+~~~
+
+Generá una clave JWT propia y asignala a la variable `JWT_KEY` del archivo `.env` de la aplicación.
+
+~~~powershell
+php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'
+~~~
+
+El algoritmo predeterminado es `HS256`. Configurá también el transporte de correo de Laravel para recibir los códigos de verificación y recuperación. Con la base de datos de la aplicación configurada, ejecutá lo siguiente.
+
+~~~powershell
+php artisan config:clear
+php artisan route:clear
+php artisan migrate
+php artisan route:list --path=api/auth
+~~~
+
+El proveedor registra automáticamente las rutas publicadas en `routes/api-auth.php`. Los endpoints `GET /api/auth/me` y `POST /api/auth/change-password` esperan el encabezado `Authorization: Bearer <token>`.
+
+## Personalizar el scaffolding
+
+Los archivos de `stubs/` conservan su ubicación relativa en la aplicación. Por ejemplo, `stubs/app/Classes/ResponseMaker.php` se copia a `app/Classes/ResponseMaker.php`. Podés volver a publicar para agregar archivos nuevos. Laravel conserva por defecto los archivos que ya existen.
+
+La migración usa la tabla `users` estándar y agrega las tablas de perfiles, sesiones de inicio de sesión y códigos. En aplicaciones con un esquema de usuarios personalizado o rutas de autenticación propias, revisá la integración antes de ejecutar las migraciones.
+
+## Publicación
+
+Validá los metadatos con `composer validate --strict` y subí el paquete a un repositorio Git público con `composer.json` en la raíz. Etiquetá la primera versión estable como `v0.1.0` y subí el tag. Registrá la URL HTTPS del repositorio en [Packagist](https://packagist.org/packages/submit). Para las versiones siguientes, subí un tag nuevo.
+
+## Licencia
+
+Distribuido bajo la [licencia MIT](LICENSE).
