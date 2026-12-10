@@ -3,6 +3,7 @@
 namespace Ntfrnk\LaravelJwtApiLogin;
 
 use FilesystemIterator;
+use Illuminate\Foundation\Events\VendorTagPublished;
 use Illuminate\Support\ServiceProvider;
 
 final class ScaffoldServiceProvider extends ServiceProvider
@@ -30,5 +31,11 @@ final class ScaffoldServiceProvider extends ServiceProvider
         }
 
         $this->publishes($paths, 'api-scaffold');
+
+        $this->app['events']->listen(VendorTagPublished::class, function (VendorTagPublished $event) use ($paths): void {
+            if ($event->tag === 'api-scaffold' && array_intersect_key($event->paths, $paths)) {
+                (new JwtEnvironment)->writeTo($this->app->environmentFilePath());
+            }
+        });
     }
 }

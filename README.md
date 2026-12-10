@@ -11,13 +11,9 @@ composer require ntfrnk/laravel-jwt-api-login
 php artisan vendor:publish --tag=api-scaffold
 ~~~
 
-Generá una clave JWT propia y asignala a la variable `JWT_KEY` del archivo `.env` de la aplicación.
+Al publicar el scaffolding, el paquete agrega `JWT_KEY` y `JWT_ENCODE` al archivo `.env` si faltan. La clave se genera con 32 bytes aleatorios y el algoritmo predeterminado es `HS256`. Los valores que ya estén definidos se conservan al volver a publicar.
 
-~~~powershell
-php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'
-~~~
-
-El algoritmo predeterminado es `HS256`. Configurá también el transporte de correo de Laravel para recibir los códigos de verificación y recuperación. Con la base de datos de la aplicación configurada, ejecutá lo siguiente.
+Configurá el transporte de correo de Laravel para recibir los códigos de verificación y recuperación. Con la base de datos de la aplicación configurada, ejecutá lo siguiente.
 
 ~~~powershell
 php artisan config:clear
