@@ -42,7 +42,11 @@ final class JwtEnvironment
             }
 
             $newline = str_contains($contents, "\r\n") ? "\r\n" : "\n";
-            $prefix = $contents !== '' && ! str_ends_with($contents, "\n") ? $newline : '';
+            $prefix = match (true) {
+                $contents === '', preg_match('/\r?\n[ \t]*\r?\n\z/', $contents) === 1 => '',
+                str_ends_with($contents, "\n") => $newline,
+                default => $newline.$newline,
+            };
             $append = $prefix.implode($newline, $lines).$newline;
 
             if (@fwrite($file, $append) !== strlen($append) || ! @fflush($file)) {
